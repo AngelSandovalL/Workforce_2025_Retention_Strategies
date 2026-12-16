@@ -1,0 +1,6 @@
+# Prevent GitHub Linguist from misclassifying Power Query M scripts as Mathematica/MATLAB
+*.m linguist-detectable=false
+*.pq linguist-language=Power-Query
+*.pq linguist-detectable=true
+*.dax linguist-language=DAX
+*.dax linguist-detectable=true
