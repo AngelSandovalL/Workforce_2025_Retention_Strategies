@@ -1,6 +1,12 @@
 # Workforce_2025_Retention_Strategies
+
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge)
+![DAX](https://img.shields.io/badge/DAX-0078D4?style=for-the-badge)
+![Power Query M](https://img.shields.io/badge/Power_Query_M-217346?style=for-the-badge)
+![Star Schema](https://img.shields.io/badge/Star_Schema-5C2D91?style=for-the-badge)
+
 ---
-This project provides a strategic diagnosis of employee turnover (attrition) using a historical dataset from a manufacturing company, with an updated date range spanning from 2015 to 2024. The final deliverable will be an interactive Power BI dashboard designed for senior management.
+This project provides a strategic diagnosis of employee turnover (attrition) using a historical dataset from a manufacturing company, with an updated date range spanning from 2015 to 2024. The final deliverable is an interactive 6-page Power BI executive dashboard designed for senior management.
 
 You can find the original dataset at https://www.kaggle.com/datasets/HRAnalyticRepository/employee-attrition-data
 
@@ -10,7 +16,7 @@ The main objective is to move beyond operational reporting and deliver actionabl
 
 ---
 ## Key Questions to Answer
-The study will focus on answering the following questions:
+The study answers the following questions:
 
 1.  **Departmental Analysis:** Which departments or job titles show the highest turnover rate?
 2.  **Demographic & Tenure Analysis:** Is there a correlation between an employee's age or length of service and their likelihood of leaving? At what point in their career is an employee most likely to leave?
@@ -38,7 +44,13 @@ This project moves beyond simple visualization by implementing a robust Business
     * Implemented **Decomposition Trees** for root-cause analysis.
     * Used **Ribbon Charts** to visualize ranking volatility over the decade.
 
-* **Version Control:** This repository is managed with Git and GitHub. The Power Query M and DAX scripts are versioned as source code, while the bin files like .docx, .pdf, .xlsx, .csv files are excluded via the `.gitignore` file.
+* **Version Control:** This repository is managed with Git and GitHub. The Power Query M (`.pq`) and DAX (`.dax`) scripts are versioned as source code, while binary files like `.docx`, `.pdf`, `.xlsx`, and `.csv` are excluded via the `.gitignore` file.
+
+### Data Model (Star Schema ERD)
+
+![Entity-Relationship Diagram](assets/images/ERD.webp)
+
+> Interactive Mermaid diagram source: [assets/ERD.md](assets/ERD.md)
 
 ---
 ## Key Insights & Findings
@@ -47,7 +59,7 @@ During the analysis of the 2015-2024 period, the project uncovered critical stru
 
 1.  **From Retention to Restructuring (The 2023 Shift):**
     * The analysis debunked the initial hypothesis of "natural attrition."
-    * identified a massive spike in **Involuntary Terminations (Layoffs)** starting in 2023 (142 cases) and continuing into 2024, signaling a corporate restructuring strategy rather than a retention failure.
+    * The data revealed a massive spike in **Involuntary Terminations (Layoffs)** starting in 2023 (142 cases) and continuing into 2024, signaling a corporate restructuring strategy rather than a retention failure.
 
 2.  **Demographic Bias in Exits:**
     * **Gender Disparity:** While the workforce is balanced (50/50), **79% of terminations are women**.
@@ -59,23 +71,20 @@ During the analysis of the 2015-2024 period, the project uncovered critical stru
 ---
 
 ## Repository Structure
-├── assets/ # Contains all supporting assets like images, diagrams, etc.
 
-│   └── images
-
-│   └── docs
-
-├── dataset/ # Folder ignored by Git, contains the data. 
-
+```text
+Workforce_2025_Retention_Strategies/
+├── assets/
+│   ├── ERD.md             # Mermaid source for the Star Schema ERD
+│   └── images/
+│       └── ERD.webp       # Visual Entity-Relationship Diagram
+├── dataset/               # Folder ignored by Git, contains raw CSV data
 │   └── MFG10YearTerminationData.csv
-
-├── dax/ # Folder with .dax files 
-
-├── m_scripts/  # Contains the M language source code for data transformation.
-
-├── .gitignore # Configuration file to ignore the dataset folder. 
-
-└── README.md # This file.
+├── dax/                   # Versioned DAX measures and calculated tables (.dax)
+├── m_scripts/             # Versioned Power Query M transformation scripts (.pq)
+├── .gitignore             # Excludes datasets and binary deliverables
+└── README.md              # Project documentation
+```
 
 ## Accessing Data and Deliverables
 The raw dataset (.csv) and the final Power BI dashboard (.pbix file) are not stored in this repository to maintain its size and focus on source code. You can access them at the following secure link:
